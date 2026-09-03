@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ Phishing Detection System</h1>
+            <p class="subtitle">AI-Powered URL Security Analysis</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('single')">Single URL Check</button>
+            <button class="tab-btn" onclick="switchTab('batch')">Batch URL Check</button>
+            <button class="tab-btn" onclick="switchTab('blacklist')">Blacklist</button>
+        </div>
+
+        <!-- Single URL Check Tab -->
+        <div id="single-tab" class="tab-content active">
+            <div class="card">
+                <h2>Check URL</h2>
+                <div class="input-group">
+                    <input type="text" id="url-input" placeholder="Enter URL to check (e.g., https://example.com)" />
+                    <button onclick="checkSingleUrl()" class="btn btn-primary">Check URL</button>
+                </div>
+                <div id="single-result" class="result-container"></div>
+            </div>
+        </div>
+
+        <!-- Batch URL Check Tab -->
+        <div id="batch-tab" class="tab-content">
+            <div class="card">
+                <h2>Batch URL Check</h2>
+                <div class="input-group">
+                    <textarea id="batch-urls" placeholder="Enter URLs (one per line) or upload CSV file"></textarea>
+                </div>
+                <div class="button-group">
+                    <button onclick="checkBatchUrls()" class="btn btn-primary">Check URLs</button>
+                    <label for="csv-upload" class="btn btn-secondary">Upload CSV</label>
+                    <input type="file" id="csv-upload" accept=".csv" style="display: none;" onchange="handleCSVUpload(event)">
+                </div>
+                <div id="batch-result" class="result-container"></div>
+            </div>
+        </div>
+
+        <!-- Blacklist Tab -->
+        <div id="blacklist-tab" class="tab-content">
+            <div class="card">
+                <h2>Blacklisted Domains</h2>
+                <button onclick="loadBlacklist()" class="btn btn-primary">Refresh</button>
+                <div id="blacklist-result" class="result-container"></div>
+            </div>
+        </div>
+
+        {% if not model_loaded %}
+        <div class="alert alert-warning">
+            ⚠️ Model not loaded. Please train the model first by running: <code>python src/models/train_models.py</code>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+

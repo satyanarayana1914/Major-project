@@ -1,0 +1,65 @@
+# Application Configuration
+app:
+  name: "Phishing Detection System"
+  debug: true
+  host: "127.0.0.1"
+  port: 5000
+
+# Model Configuration
+model:
+  cnn_model_path: "models/cnn_phishing_model.keras"
+  lstm_model_path: "models/lstm_phishing_model.keras"
+  best_model_path: "models/best_phishing_model.keras"
+  max_url_length: 200
+  embedding_dim: 128
+  batch_size: 32
+  epochs: 5  # Reduced for faster training; increase for better accuracy
+  validation_split: 0.2
+  test_split: 0.2
+
+# Database Configuration
+database:
+  path: "data/phishing_blacklist.db"
+  table_name: "blacklisted_domains"
+
+# Email Configuration (Configure these values)
+email:
+  enabled: true
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  sender_email: ""  # Add your Gmail address
+  sender_password: ""  # Add your Gmail app password
+  admin_email: ""  # Add admin email for notifications
+  use_tls: true
+
+# Feature Engineering
+features:
+  suspicious_keywords:
+    - "login"
+    - "verify"
+    - "update"
+    - "secure"
+    - "account"
+    - "suspended"
+    - "limited"
+    - "confirm"
+    - "click"
+    - "here"
+  url_shorteners:
+    - "bit.ly"
+    - "tinyurl.com"
+    - "goo.gl"
+    - "t.co"
+    - "ow.ly"
+    - "is.gd"
+    - "buff.ly"
+    - "short.link"
+
+# Data Paths
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  train_file: "data/processed/train.csv"
+  test_file: "data/processed/test.csv"
+  phishtank_file: "data/raw/phishtank.csv"
+
